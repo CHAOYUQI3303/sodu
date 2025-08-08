@@ -1,0 +1,12 @@
+for result in results:
+    pageid=result['id']
+    username=result['properties']['用户名']['rich_text'][0]['text']['content']
+    print(pageid,username)
+    phone_number=get_phonenumber(username,token)
+    #print(phone_number)
+    if phone_number:
+        change_phone_number(pageid,username,phone_number)
+    else:
+        phone_number=get_phonenumber2(username,token)
+        if phone_number:
+            change_phone_number(pageid,username,phone_number)
